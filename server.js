@@ -468,13 +468,13 @@ app.get('*', (_req, res) => {
 /* ─────────────────────────────────
    START
 ───────────────────────────────── */
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   const apiStatus = apiKeyConfigured ? '✓ configured' : '✗ missing — add ANTHROPIC_API_KEY to .env';
   const aiNote = apiKeyConfigured ? 'AI endpoints active' : 'AI endpoints will use local fallback';
   console.log(`
 ╔════════════════════════════════════╗
 ║  ⚡  PremortemAI Backend  v1.1.0   ║
-║  http://localhost:${PORT}             ║
+║  http://0.0.0.0:${PORT}                ║
 ╠════════════════════════════════════╣
 ║  ANTHROPIC_API_KEY : ${apiStatus}
 ║  ${aiNote}
